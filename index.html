@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Raju — Portfolio</title>
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <!-- Font Awesome Icons -->
+  <script src="https://kit.fontawesome.com/a2d9a64e50.js" crossorigin="anonymous"></script>
+
+  <style>
+    :root {
+      --bg-dark: #0d0f14;
+      --text-light: #f3f4f6;
+      --accent: #6366f1;
+      --card-bg: #1a1d29;
+      --border: #2c2f3a;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Inter', sans-serif;
+    }
+
+    body {
+      background: var(--bg-dark);
+      color: var(--text-light);
+      line-height: 1.6;
+      scroll-behavior: smooth;
+    }
+
+    header {
+      position: fixed;
+      width: 100%;
+      top: 0;
+      left: 0;
+      background: rgba(13, 15, 20, 0.9);
+      border-bottom: 1px solid var(--border);
+      z-index: 1000;
+      backdrop-filter: blur(10px);
+    }
+
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 2rem;
+    }
+
+    nav .logo {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    nav ul {
+      display: flex;
+      list-style: none;
+    }
+
+    nav ul li {
+      margin-left: 1.5rem;
+    }
+
+    nav ul li a {
+      text-decoration: none;
+      color: var(--text-light);
+      transition: color 0.3s;
+    }
+
+    nav ul li a:hover {
+      color: var(--accent);
+    }
+
+    section {
+      padding: 100px 2rem 60px;
+      max-width: 900px;
+      margin: auto;
+    }
+
+    h1, h2, h3 {
+      color: var(--accent);
+      margin-bottom: 1rem;
+    }
+
+    .home {
+      text-align: center;
+      padding-top: 120px;
+    }
+
+    .home h1 {
+      font-size: 2.5rem;
+    }
+
+    .home p {
+      font-size: 1.1rem;
+      color: #cbd5e1;
+    }
+
+    /* --- Skills --- */
+    .skills ul {
+      list-style: none;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+      gap: 1rem;
+      text-align: center;
+    }
+
+    .skills li {
+      background: var(--card-bg);
+      padding: 1rem;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .skills li:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 4px 15px rgba(99, 102, 241, 0.2);
+    }
+
+    .skills i {
+      font-size: 2rem;
+      color: var(--accent);
+      margin-bottom: 0.5rem;
+    }
+
+    /* --- Projects --- */
+    .projects {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .project-card {
+      background: var(--card-bg);
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      padding: 1rem;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .project-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 4px 20px rgba(99, 102, 241, 0.2);
+    }
+
+    .clock {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 2rem;
+      font-weight: 700;
+      background: var(--card-bg);
+      color: var(--accent);
+      border-radius: 12px;
+      padding: 1rem;
+      margin-top: 1rem;
+      border: 1px solid var(--border);
+    }
+
+    /* --- Image Slider --- */
+    .slider {
+      position: relative;
+      width: 100%;
+      height: 200px;
+      overflow: hidden;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      margin-top: 1rem;
+    }
+
+    .slides {
+      display: flex;
+      transition: transform 0.5s ease-in-out;
+      width: 300%;
+    }
+
+    .slides img {
+      width: 100%;
+      object-fit: cover;
+    }
+
+    .slider-buttons {
+      position: absolute;
+      top: 50%;
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      transform: translateY(-50%);
+    }
+
+    .slider-buttons button {
+      background: rgba(99, 102, 241, 0.6);
+      border: none;
+      color: white;
+      padding: 0.5rem 1rem;
+      cursor: pointer;
+      border-radius: 50%;
+      font-weight: bold;
+      font-size: 1rem;
+    }
+
+    /* --- Random Joke --- */
+    #joke {
+      background: var(--card-bg);
+      padding: 1rem;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      min-height: 50px;
+      margin-top: 1rem;
+    }
+
+    /* --- Contact --- */
+    .contact form {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    input, textarea {
+      background: var(--card-bg);
+      color: var(--text-light);
+      border: 1px solid var(--border);
+      padding: 0.75rem;
+      border-radius: 8px;
+    }
+
+    button {
+      background: var(--accent);
+      color: white;
+      border: none;
+      padding: 0.75rem;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: background 0.3s;
+    }
+
+    button:hover {
+      background: #4f46e5;
+    }
+
+    footer {
+      text-align: center;
+      padding: 2rem;
+      border-top: 1px solid var(--border);
+      color: #9ca3af;
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <nav>
+      <div class="logo">Raju</div>
+      <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <section id="home" class="home">
+    <h1>Hi, I'm Raju 👋</h1>
+    <p>A passionate Web & Java Developer creating modern and interactive designs.</p>
+  </section>
+
+  <section id="about" class="about">
+    <h2>About Me</h2>
+    <p>
+      I’m a web and Java developer who loves building user-friendly apps and visually
+      creative interfaces. I enjoy combining logic with design to make technology simple and fun.
+    </p>
+  </section>
+
+  <section id="skills" class="skills">
+    <h2>Skills</h2>
+    <ul>
+      <li><i class="fab fa-html5"></i><br>HTML</li>
+      <li><i class="fab fa-css3-alt"></i><br>CSS</li>
+      <li><i class="fab fa-js"></i><br>JavaScript</li>
+      <li><i class="fab fa-java"></i><br>Java</li>
+      <li><i class="fab fa-php"></i><br>PHP</li>
+      <li><i class="fas fa-database"></i><br>SQL</li>
+    </ul>
+  </section>
+
+  <section id="projects" class="projects-section">
+    <h2>Projects</h2>
+    <div class="projects">
+      <div class="project-card">
+        <h3>🌈 Digital Clock (Web & Java Swing)</h3>
+        <p>A colorful animated digital clock showing current time and date.</p>
+        <div class="clock" id="digitalClock"></div>
+      </div>
+
+      <div class="project-card">
+        <h3>🖼 Image Slider</h3>
+        <div class="slider">
+          <div class="slides" id="slides">
+            <img src="https://via.placeholder.com/800x200/ff7e5f/fff?text=Slide+1" alt="Slide 1">
+            <img src="https://via.placeholder.com/800x200/6366f1/fff?text=Slide+2" alt="Slide 2">
+            <img src="https://via.placeholder.com/800x200/10b981/fff?text=Slide+3" alt="Slide 3">
+          </div>
+          <div class="slider-buttons">
+            <button onclick="prevSlide()">&#10094;</button>
+            <button onclick="nextSlide()">&#10095;</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <h3>😂 Random Joke Generator</h3>
+        <div id="joke">Click "Get Joke" to see a joke!</div>
+        <button onclick="getJoke()" style="margin-top:0.5rem;">Get Joke</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="contact">
+    <h2>Contact Me</h2>
+    <form>
+      <input type="text" placeholder="Your Name" required />
+      <input type="email" placeholder="Your Email" required />
+      <textarea placeholder="Your Message" rows="5" required></textarea>
+      <button type="submit">Send Message</button>
+    </form>
+  </section>
+
+  <footer>
+    <p>© 2025 Raju. All Rights Reserved.</p>
+  </footer>
+
+  <script>
+    // Live Clock
+    function updateClock() {
+      const clock = document.getElementById('digitalClock');
+      const now = new Date();
+      let hours = now.getHours();
+      let minutes = now.getMinutes();
+      let seconds = now.getSeconds();
+      const ampm = hours >= 12 ? 'PM' : 'AM';
+      hours = hours % 12 || 12;
+      clock.textContent = `${hours.toString().padStart(2, '0')}:${minutes
+        .toString()
+        .padStart(2, '0')}:${seconds.toString().padStart(2, '0')} ${ampm}`;
+    }
+    setInterval(updateClock, 1000);
+    updateClock();
+
+    // Image Slider
+    let currentSlide = 0;
+    const slides = document.getElementById('slides');
+    function showSlide(index) {
+      const total = slides.children.length;
+      if (index >= total) currentSlide = 0;
+      else if (index < 0) currentSlide = total - 1;
+      else currentSlide = index;
+      slides.style.transform = `translateX(-${currentSlide * 100}%)`;
+    }
+    function nextSlide() { showSlide(currentSlide + 1); }
+    function prevSlide() { showSlide(currentSlide - 1); }
+
+    // Random Joke Generator
+    async function getJoke() {
+      const jokeElement = document.getElementById('joke');
+      jokeElement.textContent = 'Loading...';
+      try {
+        const response = await fetch('https://v2.jokeapi.dev/joke/Any?type=single');
+        const data = await response.json();
+        jokeElement.textContent = data.joke;
+      } catch {
+        jokeElement.textContent = 'Oops! Something went wrong.';
+      }
+    }
+  </script>
+</body>
+</html>
